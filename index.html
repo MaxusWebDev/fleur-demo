@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<!-- v46 : галереи «Аня и Кирилл» (img/1000000934–0936), «Марина и Олег» (img/1000000992–0994),
+     «Лиза и Даня» (img/1000001007, 1000001010, 1000001009)
+     и «Соня и Артём» (img/1000001019, 1000001021, 1000001020) заполнены. Портфолио полное.
+     Починена обрезка фото (v42): у nth-градиентов короткая запись background заменена на background-image,
+     чтобы не сбрасывать contain.
+     v46: демо-бренд «Флёр» — название, SVG-логотип (два кольца), favicon,
+     демо-контакты. Имя «Макс» с сайта убрано: сайт — демо для портфолио. -->
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Флёр — свадебный фотограф</title>
+<meta name="description" content="Живые, тёплые кадры без позирования. Свадебный фотограф.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='17' cy='22' r='11' fill='none' stroke='%23B07F7C' stroke-width='2'/%3E%3Ccircle cx='27' cy='22' r='11' fill='none' stroke='%23C9A2A2' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --sp: 96px;
+    --bg: #FBF7F3;
+    --ink: #42332E;
+    --accent: #C9A2A2;
+    --accent-deep: #B07F7C;
+    --muted: #A2938C;
+    --menu: #3E322E;
+    --shade: 62, 50, 46;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── полоска прогресса чтения ── */
+  #progress{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:var(--accent-deep); z-index:80; transition:width .1s linear;
+  }
+
+  /* ── ХЕДЕР v10 ── */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:60;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 24px; transition:background .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(251,247,243,.88);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(66,51,46,.08);
+  }
+  .logo{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .logo svg{ display:block; }
+  .logo .ring{ stroke:rgba(251,247,243,.9); stroke-dasharray:69; stroke-dashoffset:69; animation:draw 1.2s .3s ease forwards; }
+  .logo .ring2{ stroke:rgba(201,162,162,.75); stroke-dasharray:69; stroke-dashoffset:69; animation:draw 1.2s .55s ease forwards; }
+  header.scrolled .logo .ring{ stroke:var(--accent-deep); }
+  header.scrolled .logo .ring2{ stroke:var(--accent); }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .logo .word{
+    font-size:14px; letter-spacing:.34em; color:#FBF7F3; transition:color .35s;
+  }
+  header.scrolled .logo .word{ color:var(--ink); }
+
+  .burger{
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid rgba(251,247,243,.65); background:transparent;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer; transition:border-color .35s, background .35s;
+  }
+  .burger span{ width:18px; height:1.5px; background:#FBF7F3; border-radius:2px; transition:background .35s; }
+  header.scrolled .burger{ border-color:rgba(66,51,46,.35); }
+  header.scrolled .burger span{ background:var(--ink); }
+  .burger:active{ background:rgba(251,247,243,.14); }
+
+  /* ── МЕНЮ ── */
+  nav#menu{
+    position:fixed; inset:0; z-index:70;
+    background:var(--menu);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s;
+  }
+  nav#menu.open{ opacity:1; visibility:visible; }
+  nav#menu a{
+    color:#FBF7F3; text-decoration:none; text-align:center;
+    font-size:28px; font-weight:300; letter-spacing:.06em;
+    padding:14px 24px; position:relative; opacity:0; transform:translateY(14px);
+  }
+  nav#menu.open a{ animation:menuIn .45s ease forwards; }
+  nav#menu.open a:nth-child(1){ animation-delay:.08s; }
+  nav#menu.open a:nth-child(2){ animation-delay:.16s; }
+  nav#menu.open a:nth-child(3){ animation-delay:.24s; }
+  nav#menu.open a:nth-child(4){ animation-delay:.32s; }
+  @keyframes menuIn{ to{ opacity:1; transform:translateY(0); } }
+  nav#menu a::before{
+    content:"—"; position:absolute; left:0; top:50%; transform:translateY(-50%);
+    color:var(--accent); opacity:0; transition:opacity .3s;
+  }
+  nav#menu a:hover::before{ opacity:1; }
+  .menu-close{
+    position:absolute; top:20px; right:24px;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid rgba(251,247,243,.4); background:transparent; color:#FBF7F3;
+    font-size:20px; cursor:pointer;
+  }
+
+  /* ── ГЕРОЙ v19 ── */
+  .hero{
+    position:relative; min-height:100svh;
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .hero-par{ will-change:transform; position:absolute; inset:-60px 0; }
+  .hero-img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center 40%;
+    animation:kenburns 18s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{ from{ transform:scale(1); } to{ transform:scale(1.09); } }
+  /* тёплое симметричное затемнение, усилено для читабельности */
+  .hero-shade{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 46%, rgba(var(--shade),.34) 0%, rgba(var(--shade),0) 68%),
+      linear-gradient(180deg,
+        rgba(var(--shade),.66) 0%,
+        rgba(var(--shade),.30) 30%,
+        rgba(var(--shade),.30) 62%,
+        rgba(var(--shade),.70) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2; text-align:center;
+    padding:0 24px; max-width:760px;
+  }
+  .hero-badge{
+    display:inline-block; padding:12px 26px;
+    border:1px solid rgba(251,247,243,.55); border-radius:999px;
+    font-size:12px; letter-spacing:.28em; color:rgba(251,247,243,.95);
+    text-shadow:0 1px 6px rgba(var(--shade),.5);
+  }
+  .hero h1{
+    margin-top:28px;
+    font-size:clamp(40px, 8.6vw, 84px); font-weight:300; line-height:1.12;
+    color:#FBF7F3;
+    text-shadow:0 2px 30px rgba(38,26,22,.6), 0 1px 5px rgba(38,26,22,.4);
+  }
+  .hero h1 .acc{ color:#D3A79E; }
+  .hero-sub{
+    margin-top:24px; max-width:440px; margin-left:auto; margin-right:auto;
+    font-size:clamp(16px, 2.3vw, 19px); line-height:1.65;
+    color:rgba(251,247,243,.94);
+    text-shadow:0 1px 14px rgba(38,26,22,.55);
+  }
+  .hero-btns{ margin-top:44px; display:flex; flex-direction:column; gap:14px; align-items:center; }
+  .btn{
+    display:inline-block; padding:18px 40px; border-radius:999px;
+    font-size:13px; letter-spacing:.18em; text-transform:uppercase; text-decoration:none;
+    transition:background .3s, transform .2s;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-solid{ background:var(--accent); color:#fff; box-shadow:0 8px 28px rgba(var(--shade),.35); }
+  .btn-solid:hover{ background:var(--accent-deep); }
+  .btn-ghost{
+    border:1px solid rgba(251,247,243,.7); color:#FBF7F3;
+    text-shadow:0 1px 8px rgba(var(--shade),.4);
+  }
+  .btn-ghost:hover{ background:rgba(251,247,243,.12); }
+  .hero-arrow{
+    margin-top:52px; display:inline-flex; flex-direction:column; align-items:center; gap:2px;
+    color:rgba(251,247,243,.85); text-decoration:none;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  .hero-arrow .line{ width:1px; height:44px; background:rgba(251,247,243,.7); }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(9px); } }
+  /* на широких экранах фото растягивается — лёгкое размытие делает это мягкостью, а не дефектом */
+  @media (min-width: 900px){
+    .hero-img{ filter:blur(2px) saturate(1.03); }
+    .hero-shade{
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 46%, rgba(var(--shade),.38) 0%, rgba(var(--shade),0) 66%),
+        linear-gradient(180deg,
+          rgba(var(--shade),.62) 0%,
+          rgba(var(--shade),.34) 30%,
+          rgba(var(--shade),.34) 62%,
+          rgba(var(--shade),.66) 100%);
+    }
+  }
+
+  /* ── УСЛУГИ v17 ── */
+  section{ padding:var(--sp) 24px; }
+  /* Стык секций: одна «ступень» var(--sp), а не двойная — как после героя */
+  #services, #works{ padding-bottom:0; }
+  .wrap{ max-width:720px; margin:0 auto; }
+  .kicker{
+    text-align:center; font-size:12px; letter-spacing:.26em;
+    color:var(--accent-deep); text-transform:uppercase;
+  }
+  h2{
+    margin-top:16px; text-align:center;
+    font-size:clamp(30px, 6vw, 44px); font-weight:300; line-height:1.2;
+  }
+  .lead{
+    margin-top:16px; text-align:center; max-width:480px; margin-left:auto; margin-right:auto;
+    color:var(--muted); font-size:16px; line-height:1.6;
+  }
+  .cards{ margin-top:48px; display:flex; flex-direction:column; gap:16px; }
+  .card{
+    position:relative; background:#fff; border-radius:20px; overflow:hidden;
+    box-shadow:0 10px 34px rgba(66,51,46,.07);
+    border:1px solid rgba(201,162,162,.22);
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--accent), var(--accent-deep));
+    transform:scaleX(0); transform-origin:left; transition:transform .45s ease;
+  }
+  .card.open::before{ transform:scaleX(1); }
+  .card-head{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:22px 24px; cursor:pointer; user-select:none;
+  }
+  .card-title{ font-size:18px; font-weight:500; }
+  .card-meta{ margin-top:5px; font-size:14px; color:var(--muted); }
+  .card-chev{ flex:none; transition:transform .35s ease; color:var(--accent-deep); }
+  .card.open .card-chev{ transform:rotate(180deg); }
+  .panel{ max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .panel-in{ padding:0 24px 24px; }
+  .panel-in ul{ list-style:none; }
+  .panel-in li{
+    padding:7px 0 7px 22px; position:relative;
+    font-size:15px; line-height:1.5; color:var(--ink);
+  }
+  .panel-in li::before{
+    content:""; position:absolute; left:0; top:15px;
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+  }
+  .panel-btn{
+    margin-top:18px; display:inline-block; padding:14px 28px; border-radius:999px;
+    background:var(--accent); color:#fff; text-decoration:none;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    transition:background .3s;
+  }
+  .panel-btn:hover{ background:var(--accent-deep); }
+  .cards-note{ margin-top:26px; text-align:center; font-size:14px; color:var(--muted); }
+
+  /* ── ПОРТФОЛИО v27: свадебные истории ── */
+  .stories{ margin-top:48px; display:flex; flex-direction:column; gap:16px; }
+  .story{
+    position:relative; border-radius:20px; padding:26px 24px; overflow:hidden;
+    box-shadow:0 10px 34px rgba(66,51,46,.06);
+  }
+  .story-1{ background:linear-gradient(135deg, #F4E3DD, #FBF0E7); }
+  .story-2{ background:linear-gradient(135deg, #EFE0DE, #F7ECE6); }
+  .story-3{ background:linear-gradient(135deg, #F2E6DA, #FAF1E4); }
+  .story-4{ background:linear-gradient(135deg, #EDE1E0, #F6ECEA); }
+  .story-meta{
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--accent-deep);
+  }
+  .story-name{ margin-top:8px; font-size:22px; font-weight:400; }
+  .story-note{ margin-top:6px; font-size:14px; color:var(--muted); line-height:1.5; }
+  .chip{
+    display:inline-block; margin-top:14px; padding:8px 16px;
+    border:1px dashed rgba(176,127,124,.5); border-radius:999px;
+    font-size:12px; letter-spacing:.12em; color:var(--accent-deep);
+  }
+
+  /* ── v34: кнопка галереи (на месте плашки) ── */
+  button.chip{
+    cursor:pointer; font-family:inherit; background:transparent;
+    transition:border-color .25s, color .25s, background .25s;
+  }
+  button.chip:hover{ background:rgba(176,127,124,.10); }
+
+  /* ── v34: модалка галереи ── */
+  .gal-overlay{
+    position:fixed; inset:0; z-index:90;
+    background:rgba(62,50,46,.55);
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .gal-overlay.open{ display:flex; }
+  .gal-box{
+    background:#FBF7F3; border-radius:24px; width:100%; max-width:560px;
+    max-height:calc(100vh - 40px); display:flex; flex-direction:column;
+    box-shadow:0 24px 70px rgba(0,0,0,.28); overflow:hidden;
+  }
+  .gal-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 20px;
+  }
+  .gal-title{ font-size:18px; }
+  .gal-close{
+    width:38px; height:38px; border:none; border-radius:50%; cursor:pointer;
+    background:transparent; color:var(--accent-deep); font-size:20px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .25s;
+  }
+  .gal-close:hover{ background:rgba(176,127,124,.12); }
+  .gal-stage{ position:relative; margin:0 20px; }
+  .gal-slider{ position:relative; overflow:hidden; border-radius:16px; }
+  .gal-track{ display:flex; transition:transform .45s ease; }
+  .gal-slide{
+    flex:0 0 100%; aspect-ratio:4/5; display:flex; align-items:center;
+    justify-content:center; color:#fff; font-size:13px; letter-spacing:.2em;
+    text-transform:uppercase;
+    background-size:contain; background-position:center; background-repeat:no-repeat;
+  }
+  /* v42: раньше здесь была короткая запись background: — она сбрасывала
+     background-size и обрезала фото. Теперь только background-image. */
+  .gal-slide:nth-child(1){ background-image:linear-gradient(135deg, #D9B4AC, #E8CFC5); }
+  .gal-slide:nth-child(2){ background-image:linear-gradient(135deg, #C9A2A2, #DCC0B4); }
+  .gal-slide:nth-child(3){ background-image:linear-gradient(135deg, #B07F7C, #CBA79D); }
+  .gal-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:40px; height:40px; border:none; border-radius:50%; cursor:pointer;
+    background:rgba(251,247,243,.82); color:var(--ink); font-size:20px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 16px rgba(0,0,0,.18);
+    transition:opacity .25s, background .25s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .gal-nav.prev{ left:10px; }
+  .gal-nav.next{ right:10px; }
+  .gal-nav:active{ background:#FBF7F3; }
+  .gal-nav[disabled]{ opacity:.35; cursor:default; pointer-events:none; }
+  .gal-dots{ display:flex; justify-content:center; gap:8px; padding:16px 0 20px; }
+  .gal-dot{
+    width:9px; height:9px; border-radius:50%; border:none; padding:0; cursor:pointer;
+    background:rgba(176,127,124,.3); transition:background .25s;
+  }
+  .gal-dot.act{ background:var(--accent-deep); }
+
+  /* ── КОНТАКТЫ v28 ── */
+  .contact-cards{ margin-top:48px; display:flex; flex-direction:column; gap:16px; }
+  .contact-card{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    background:#fff; border-radius:20px; padding:20px 24px;
+    box-shadow:0 10px 34px rgba(66,51,46,.07);
+    border:1px solid rgba(201,162,162,.22);
+    text-decoration:none; color:var(--ink);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .contact-card:hover{ transform:translateY(-2px); box-shadow:0 14px 40px rgba(66,51,46,.10); }
+  .cc-title{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent-deep); }
+  .cc-value{ margin-top:4px; font-size:17px; }
+  .cc-note{ margin-top:3px; font-size:13px; color:var(--muted); }
+  .contact-arrow{ flex:none; color:var(--accent-deep); }
+  .contact-cta{ margin-top:40px; text-align:center; }
+  .contact-cta .btn{ display:inline-block; }
+  .contact-note{ margin-top:18px; text-align:center; font-size:14px; color:var(--muted); }
+
+  /* появление при скролле, каскад 0,12 с */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.vis{ opacity:1; transform:translateY(0); }
+
+  footer{
+    background:var(--menu); color:rgba(251,247,243,.72);
+    padding:40px 24px; text-align:center; font-size:14px; line-height:1.7;
+  }
+  footer a{ color:#FBF7F3; text-decoration:none; }
+</style>
+</head>
+<body id="top">
+
+<div id="progress"></div>
+
+<header id="header">
+  <a class="logo" href="#top" aria-label="Логотип — на главную">
+    <svg width="34" height="34" viewBox="0 0 44 44" fill="none">
+      <circle class="ring" cx="17" cy="22" r="11" stroke-width="1.6"/>
+      <circle class="ring2" cx="27" cy="22" r="11" stroke-width="1.6"/>
+    </svg>
+    <span class="word">ФЛЁР</span>
+  </a>
+  <button class="burger" id="burger" aria-label="Открыть меню">
+    <span></span><span></span>
+  </button>
+</header>
+
+<nav id="menu">
+  <button class="menu-close" id="menuClose" aria-label="Закрыть меню">✕</button>
+  <a href="#top">Главное</a>
+  <a href="#works">Портфолио</a>
+  <a href="#services">Пакеты</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<main>
+
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="hero-par" id="heroPar">
+      <img class="hero-img" id="heroImg" alt="Жених и невеста под развевающейся фатой"
+           src="hero.jpg">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Свадебный фотограф</span>
+      <h1>Ваша история любви&nbsp;— <span class="acc">навсегда</span> в&nbsp;кадре</h1>
+      <p class="hero-sub">Живые, тёплые кадры без позирования. Расскажу вашу свадьбу так, как вы её чувствовали.</p>
+      <div class="hero-btns">
+        <a class="btn btn-solid" href="#works">Смотреть работы</a>
+        <a class="btn btn-ghost" href="mailto:hello@fleur-photo.ru?subject=%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B4%D0%B0%D1%82%D1%8B">Выбрать дату</a>
+      </div>
+      <a class="hero-arrow" href="#services" aria-label="Прокрутить вниз">
+        <span class="line"></span>
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+          <path d="M1 1l8 8 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section id="services">
+    <div class="wrap">
+      <p class="kicker">Пакеты съёмки</p>
+      <h2>Выберите свою историю</h2>
+      <p class="lead">Четыре формата — от нежного утра до полного дня. Нажмите на карточку, чтобы увидеть, что входит.</p>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Сборы невесты</div>
+              <div class="card-meta">3 ч · от 15 000 ₽</div>
+            </div>
+            <svg class="card-chev" width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="panel">
+            <div class="panel-in">
+              <ul>
+                <li>100+ обработанных кадров</li>
+                <li>Готовые фото за 7 дней</li>
+                <li>Помощь с таймингом утра</li>
+              </ul>
+              <a class="panel-btn" href="mailto:hello@fleur-photo.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%3A%20%D0%A1%D0%B1%D0%BE%D1%80%D1%8B%20%D0%BD%D0%B5%D0%B2%D0%B5%D1%81%D1%82%D1%8B">Обсудить эту дату →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Церемония</div>
+              <div class="card-meta">2–3 ч · от 20 000 ₽</div>
+            </div>
+            <svg class="card-chev" width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="panel">
+            <div class="panel-in">
+              <ul>
+                <li>150+ обработанных кадров</li>
+                <li>Превью из 5–10 фото в день свадьбы</li>
+                <li>Готовая галерея за 10 дней</li>
+              </ul>
+              <a class="panel-btn" href="mailto:hello@fleur-photo.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%3A%20%D0%A6%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F">Обсудить эту дату →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Love story</div>
+              <div class="card-meta">1,5 ч · от 10 000 ₽</div>
+            </div>
+            <svg class="card-chev" width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="panel">
+            <div class="panel-in">
+              <ul>
+                <li>60+ обработанных кадров</li>
+                <li>Одна–две локации на ваш выбор</li>
+                <li>Готовая галерея за 5 дней</li>
+              </ul>
+              <a class="panel-btn" href="mailto:hello@fleur-photo.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%3A%20Love%20story">Обсудить эту дату →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Полный день</div>
+              <div class="card-meta">от 8 ч · от 45 000 ₽</div>
+            </div>
+            <svg class="card-chev" width="16" height="10" viewBox="0 0 16 10" fill="none">
+              <path d="M1 1l7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="panel">
+            <div class="panel-in">
+              <ul>
+                <li>400+ обработанных кадров</li>
+                <li>Весь день: от сборов до танцев</li>
+                <li>Помощь с таймингом всего дня</li>
+              </ul>
+              <a class="panel-btn" href="mailto:hello@fleur-photo.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%3A%20%D0%9F%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C">Обсудить эту дату →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="cards-note">Точные цены зависят от даты и города.</p>
+    </div>
+  </section>
+
+  <!-- ПОРТФОЛИО: СВАДЕБНЫЕ ИСТОРИИ -->
+  <section id="works">
+    <div class="wrap">
+      <p class="kicker">Портфолио</p>
+      <h2>Свадебные истории</h2>
+      <p class="lead">Несколько недавних съёмок — живые, тёплые, без позирования. Галереи собираются и встанут на место плашек.</p>
+
+      <div class="stories">
+        <article class="story story-1 reveal">
+          <div class="story-meta">Абрау-Дюрсо · Октябрь</div>
+          <div class="story-name">Аня и Кирилл</div>
+          <div class="story-note">Церемония на закате у моря — и ни одного постановочного кадра.</div>
+          <button class="chip gal-btn" data-gal="gal1">Смотреть галерею</button>
+        </article>
+        <article class="story story-2 reveal">
+          <div class="story-meta">Геленджик · Июнь</div>
+          <div class="story-name">Марина и Олег</div>
+          <div class="story-note">Утренние сборы, первый взгляд и прогулка по набережной.</div>
+          <button class="chip gal-btn" data-gal="gal2">Смотреть галерею</button>
+        </article>
+        <article class="story story-3 reveal">
+          <div class="story-meta">Краснодар · Апрель</div>
+          <div class="story-name">Лиза и Даня</div>
+          <div class="story-note">Небольшая церемония в кругу самых близких.</div>
+          <button class="chip gal-btn" data-gal="gal3">Смотреть галерею</button>
+        </article>
+        <article class="story story-4 reveal">
+          <div class="story-meta">Сочи · Август</div>
+          <div class="story-name">Соня и Артём</div>
+          <div class="story-note">Полный день — от сборов до танцев под дождём из конфетти.</div>
+          <button class="chip gal-btn" data-gal="gal4">Смотреть галерею</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts">
+    <div class="wrap">
+      <p class="kicker">Контакты</p>
+      <h2>Обсудим вашу дату?</h2>
+      <p class="lead">Напишите — расскажу про свободные даты, форматы съёмки и отвечу на любые вопросы.</p>
+
+      <div class="contact-cards">
+        <a class="contact-card reveal" href="mailto:hello@fleur-photo.ru?subject=%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B4%D0%B0%D1%82%D1%8B">
+          <div>
+            <div class="cc-title">Почта</div>
+            <div class="cc-value">hello@fleur-photo.ru</div>
+            <div class="cc-note">Отвечаю в течение дня</div>
+          </div>
+          <svg class="contact-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="contact-card reveal" href="https://t.me/fleur_photo">
+          <div>
+            <div class="cc-title">Telegram</div>
+            <div class="cc-value">@fleur_photo</div>
+            <div class="cc-note">Демо-аккаунт для примера</div>
+          </div>
+          <svg class="contact-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="contact-card reveal" href="https://wa.me/70000000000">
+          <div>
+            <div class="cc-title">WhatsApp</div>
+            <div class="cc-value">Написать в WhatsApp</div>
+            <div class="cc-note">Демо-номер для примера</div>
+          </div>
+          <svg class="contact-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="contact-card reveal" href="https://vk.com/fleurphoto">
+          <div>
+            <div class="cc-title">VK</div>
+            <div class="cc-value">vk.com/fleurphoto</div>
+            <div class="cc-note">Демо-страница для примера</div>
+          </div>
+          <svg class="contact-arrow" width="18" height="12" viewBox="0 0 18 12" fill="none">
+            <path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="contact-cta reveal">
+        <a class="btn btn-solid" href="mailto:hello@fleur-photo.ru?subject=%D0%92%D1%8B%D0%B1%D0%BE%D1%80%20%D0%B4%D0%B0%D1%82%D1%8B">Выбрать дату</a>
+      </div>
+      <p class="contact-note">Даты на тёплый сезон разбирают заранее — лучше написать за пару месяцев.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 «Флёр» — свадебный фотограф<br>
+  <a href="mailto:hello@fleur-photo.ru">hello@fleur-photo.ru</a>
+</footer>
+
+
+  <!-- v34: МОДАЛКА ГАЛЕРЕИ -->
+  <div class="gal-overlay" id="galModal" aria-hidden="true">
+    <div class="gal-box" role="dialog" aria-modal="true">
+      <div class="gal-head">
+        <div class="gal-title" id="galTitle">Галерея</div>
+        <button class="gal-close" id="galClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="gal-stage">
+        <div class="gal-slider">
+          <div class="gal-track" id="galTrack"></div>
+          <button class="gal-nav prev" id="galPrev" aria-label="Предыдущий кадр">‹</button>
+          <button class="gal-nav next" id="galNext" aria-label="Следующий кадр">›</button>
+        </div>
+      </div>
+      <div class="gal-dots" id="galDots"></div>
+    </div>
+  </div>
+
+<script>
+  // хедер: стекло при скролле + прогресс чтения
+  var header = document.getElementById('header');
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle('scrolled', y > 40);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    // параллакс героя
+    if (y < window.innerHeight) {
+      document.getElementById('heroPar').style.transform = 'translateY(' + (y * 0.22) + 'px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // меню
+  var menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', function(){
+    menu.classList.add('open'); document.body.style.overflow = 'hidden';
+  });
+  function closeMenu(){ menu.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  // аккордеоны услуг: открытие закрывает соседей
+  document.querySelectorAll('.card').forEach(function(card){
+    card.querySelector('.card-head').addEventListener('click', function(){
+      var isOpen = card.classList.contains('open');
+      document.querySelectorAll('.card.open').forEach(function(c){
+        c.classList.remove('open');
+        c.querySelector('.panel').style.maxHeight = null;
+      });
+      if (!isOpen){
+        card.classList.add('open');
+        var p = card.querySelector('.panel');
+        p.style.maxHeight = p.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // появление при скролле, каскад 0,12 с
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); }
+    });
+  }, { threshold:.15 });
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 0.12 + 's';
+    io.observe(el);
+  });
+
+  // v45: модалка галереи — заполнены все четыре галереи (gal1–gal4).
+  // Пути указываются от файла index_v45.html: img/1000001019.jpg и т.д.
+  var galleries = {
+    gal1: { title:'Аня и Кирилл',   photos:['img/1000000934.jpg', 'img/1000000935.jpg', 'img/1000000936.jpg'] },
+    gal2: { title:'Марина и Олег',  photos:['img/1000000992.jpg', 'img/1000000993.jpg', 'img/1000000994.jpg'] },
+    gal3: { title:'Лиза и Даня',    photos:['img/1000001007.jpg', 'img/1000001010.jpg', 'img/1000001009.jpg'] },
+    gal4: { title:'Соня и Артём',   photos:['img/1000001019.jpg', 'img/1000001021.jpg', 'img/1000001020.jpg'] }
+  };
+
+  var galModal = document.getElementById('galModal');
+  var galTrack = document.getElementById('galTrack');
+  var galTitle = document.getElementById('galTitle');
+  var galDots  = document.getElementById('galDots');
+  var prevBtn  = document.getElementById('galPrev');
+  var nextBtn  = document.getElementById('galNext');
+  var galIdx = 0, galSlides = [];
+
+  function galRender(){
+    galTrack.style.transform = 'translateX(' + (-galIdx * 100) + '%)';
+    galDots.querySelectorAll('.gal-dot').forEach(function(d, i){
+      d.classList.toggle('act', i === galIdx);
+    });
+    prevBtn.disabled = (galIdx === 0);
+    nextBtn.disabled = (galIdx === galSlides.length - 1);
+  }
+  function galStep(dir){
+    var n = galIdx + dir;
+    if (n < 0 || n > galSlides.length - 1) return;
+    galIdx = n; galRender();
+  }
+  function galOpen(key){
+    var g = galleries[key]; if (!g) return;
+    galTitle.textContent = g.title;
+    galTrack.innerHTML = '';
+    galDots.innerHTML = '';
+    galSlides = [];
+    g.photos.forEach(function(src, i){
+      var s = document.createElement('div');
+      s.className = 'gal-slide';
+      if (src) s.style.backgroundImage = 'url(' + src + ')';
+      else s.textContent = 'Место для кадра ' + (i + 1);
+      galTrack.appendChild(s);
+      galSlides.push(s);
+      var d = document.createElement('button');
+      d.className = 'gal-dot'; d.setAttribute('aria-label', 'Кадр ' + (i + 1));
+      d.addEventListener('click', function(){ galIdx = i; galRender(); });
+      galDots.appendChild(d);
+    });
+    galIdx = 0; galRender();
+    galModal.classList.add('open');
+    galModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function galCloseFn(){
+    galModal.classList.remove('open');
+    galModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.gal-btn').forEach(function(b){
+    b.addEventListener('click', function(){ galOpen(b.dataset.gal); });
+  });
+  document.getElementById('galClose').addEventListener('click', galCloseFn);
+  galModal.addEventListener('click', function(e){ if (e.target === galModal) galCloseFn(); });
+  prevBtn.addEventListener('click', function(){ galStep(-1); });
+  nextBtn.addEventListener('click', function(){ galStep(1); });
+
+  document.addEventListener('keydown', function(e){
+    if (!galModal.classList.contains('open')) return;
+    if (e.key === 'Escape') galCloseFn();
+    if (e.key === 'ArrowLeft') galStep(-1);
+    if (e.key === 'ArrowRight') galStep(1);
+  });
+
+  // свайп по слайдеру
+  var tx = null;
+  galTrack.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, { passive:true });
+  galTrack.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) galStep(dx < 0 ? 1 : -1);
+    tx = null;
+  }, { passive:true });
+</script>
+</body>
+</html>
